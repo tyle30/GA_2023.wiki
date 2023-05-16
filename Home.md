@@ -65,3 +65,9 @@ The raw data that I will use is DNA and RNA data. These sequencing data were gen
 ## Project Organization
 In order to work efficiently I plan to keep my data organized from the beginning. The raw data is already downloaded and made available for us students, and I will use soft links to it in order to save space. Metadata for the sequencing data will be collected from public sources and stored in excel spreadsheet (in csv or tsv format). I will always utilize clear and interpretable names for all my datafiles, so it is understandable for someone else than me. Separate folders will be created for analyses, code and data. Github will be used for the code since version control is very important. In every session, I will clean my working space and delete all files that I do not need, and make sure that everything is stored properly so that my working space can be easily navigated by someone else than me. Large files will be compressed, and SAM files will be converted to BAM files in order to minimize memory usage. 
 
+# 1 Data, quality assurance and preprocessing
+The data that was used in this project was provided by the TA's in the course. In the article, they used data from six different locations, but the time span in this course project did not allow for such a large amount of data so we were provided a subset with samples from two of the six locations. The data was stored in the general project folder, and softlinks were created to them in order to save space. The RNA data that was provided was not trimmed and thus it needed to be trimmed of adapters and also quality trimmed. The DNA data was already trimmed. 
+
+In order for any project to produce credible results, the data that is used must be of good quality. Hence, both the DNA data and the RNA data was quality checked using FASTQC. 
+
+
