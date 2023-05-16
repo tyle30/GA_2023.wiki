@@ -68,6 +68,9 @@ In order to work efficiently I plan to keep my data organized from the beginning
 # 1 Data, quality assurance and preprocessing
 The data that was used in this project was provided by the TA's in the course. In the article, they used data from six different locations, but the time span in this course project did not allow for such a large amount of data so we were provided a subset with samples from two of the six locations. The data was stored in the general project folder, and softlinks were created to them in order to save space. The RNA data that was provided was not trimmed and thus it needed to be trimmed of adapters and also quality trimmed. The DNA data was already trimmed. 
 
-In order for any project to produce credible results, the data that is used must be of good quality. Hence, both the DNA data and the RNA data was quality checked using FASTQC. 
-
+In order for any project to produce credible results, the data that is used must be of good quality. Hence, both the DNA data and the RNA data was quality checked using FASTQC. As we can see in the pictures below, the quality of the provided DNA data was very good since it already had been trimmed of adapters and quality trimmed. 
+![2129_1](https://github.com/tyle30/GA_2023/assets/128603229/feccd440-2079-4c81-bc68-5be082914f7c)
+_Per base sequence quality for SRR4342129 forward strand_
+![2129_2](https://github.com/tyle30/GA_2023/assets/128603229/c68549e9-a3b6-4d43-9d4b-7aa5f5a087fc)
+_Per base sequence quality for SRR4342129 reverse strand_
 
