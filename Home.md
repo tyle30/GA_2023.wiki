@@ -214,7 +214,12 @@ For the phylogenetic classification, which can be seen below, it is clear that e
 
 Another common bacterial species in the bins comes from the phylum of Actinobacteria, which are gram positive bacteria that are mostly aerobic with the ability to break down plant debris (2). As discussed in the project plan, run off fertilizer that reaches oceans can lead to algae blooms which provides aerobic bacteria with excess carbon sources. Hence bacterial species of the phylum Actinobacteria could be contributing to the dead zones, and the fact that they were found in this ocean sample is not very surprising. 
 
-Clostridia was also one 
+Clostridia was also one common finding amongst the bins, and these type of bacteria are strictly anaerobic, meaning that they do not have the ability to perform aerobic respiration (3). The Clostridia can be both gram positive and gram negative.  
+
+Overall, there were many different kinds of bacteria identified in these genomic bins, indicating that the samples had high diversity of bacterial species which is to be expected since these are environmental bio samples. The discovery of both anaerobic and aerobic bacteria are credible since we are studying an area with low levels of oxygen. 
+
+
+
 
 
 
