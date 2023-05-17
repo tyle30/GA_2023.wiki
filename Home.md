@@ -150,7 +150,13 @@ Overall these bins seem to be of good quality, but there are a few things to be 
 
 When comparing the CheckM results before and after bin cleaning, not much difference can be distinguished. The 10 best bins remained the same and their completeness/contamination levels only changes very slightly or not at all. However, I still consider the bin cleaning to be an important step in this analysis since it makes the choice of bins to proceed with more credible. 
 
-# 
+# Annotation
+Annotation is the process of locating genes in an assembly, and for this task the software Prokka was used. Prokka is an annotation software that is especially designed for bacteria and archea, which makes it suitable for this project since our scope is to investigaste unknown bacteria. When using this software, each of the 10 bins are annotated separately and after the annotation we will have much more information about the genome contents in our unknown bacterial species. As input, Prokka was provided the 10 outlier cleaned bins. 
+
+After the annotation process, we have 10 assembled, binned and annotated bacterial genomes. 
+
+# RNA mapping and expression analysis
+
 
 
 
