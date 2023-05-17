@@ -65,7 +65,8 @@ The raw data that I will use is DNA and RNA data. These sequencing data were gen
 ## Project Organization
 In order to work efficiently I plan to keep my data organized from the beginning. The raw data is already downloaded and made available for us students, and I will use soft links to it in order to save space. Metadata for the sequencing data will be collected from public sources and stored in excel spreadsheet (in csv or tsv format). I will always utilize clear and interpretable names for all my datafiles, so it is understandable for someone else than me. Separate folders will be created for analyses, code and data. Github will be used for the code since version control is very important. In every session, I will clean my working space and delete all files that I do not need, and make sure that everything is stored properly so that my working space can be easily navigated by someone else than me. Large files will be compressed, and SAM files will be converted to BAM files in order to minimize memory usage. 
 
-# 1 Data, quality assurance and preprocessing
+# Report
+## Data, quality assurance and preprocessing
 The data that was used in this project was provided by the TA's in the course. In the article, they used data from six different locations, but the time span in this course project did not allow for such a large amount of data so we were provided a subset with samples from two of the six locations. The data was stored in the general project folder, and softlinks were created to them in order to save space. The RNA data that was provided was not trimmed and thus it needed to be trimmed of adapters and also quality trimmed. The DNA data was already trimmed. 
 
 In order for any project to produce credible results, the data that is used must be of good quality. Hence, both the DNA data and the RNA data was quality checked using FASTQC. As we can see in the pictures below, the quality of the provided DNA data was very good since it already had been trimmed of adapters and quality trimmed. 
@@ -114,10 +115,10 @@ _Adapter content for SRR4342137 forward strand after trimming_
 
 As we can see, there are still some overrepresented sequences, but there are less than before and the adapter content has also dropped significantly. But most importantly we can see that the per base sequence quality have improved a lot, and the RNA data is now properly prepared for further analyses.
 
-# Assembly
+## Assembly
 The assembly process is where the sequences are made into contigs, and for this the software Megahit was utilized since it is especially useful for metagenomics which is what we are working with in this project. The DNA data from both the locations was submitted to Megahit to make one assembly. Megahit has an option to choose kmer sizes, and these kmer sizes determine the lengths of the contigs and how they are connected. Larger kmer sizes provides longer contigs that are less connected and vice versa. Initially the kmer sizes 51, 61 and 71 were utilized to create the assembly, but this later proved to be sizes that were too small since the following binning only resulted in 33 bins that were of bad quality. Two more kmer sizes were then added, 81 and 91. In the following binning process, this instead created double the amount of bins that also were of better quality. Other steps were also added to improve the binning, but it is very possible that the addition of the two kmers influenced the result. 
 
-# Binning
+## Binning
 Binning is a process were the scaffolds in the assembly is grouped based on similarities in certain instrinsic factors, and the resulting bins each represent one genome and hence a bacterial species. The binning software used in this project was MetaBat2, which utilizes for example both tetranucleotide frequency and read depth to determine the bins. In this project two binning processes were performed, due to the first one being of insufficient quality. The first binning was performed with the assembly made with only three kmer sizes, and produced 33 bins of bad quality. To judge the quality of the bins, it is primarily completeness and contamination of the bins that is taken into consideration. To improve the binning process, the assembly was re-done with two additional kmer sizes and furthermore a depth file was created and used in the binning process. The depth file was created in several steps:
 1. An index of the assembly was created via BWA and the function BWA index
 2. The DNA data from both locations were separately mapped to the assembly using BWA and BWA mem. Input to BWA mem was the DNA data and the index created in the previous step
@@ -126,7 +127,7 @@ Binning is a process were the scaffolds in the assembly is grouped based on simi
 
 Then Metabat2 was re-run with the new assembly and the depth file. This time the binning produced 67 bins which were of better quality than the previous bins. 
 
-# Bin quality assessment
+## Bin quality assessment
 To continue the project and further analyses, 10 of the best bins were to be chosen. However, to make sure that the proper 10 bins are chosen, the bins have to be quality assessed, cleaned and then quality assessed again. To perform the quality assessment, the software CheckM was chosen. CheckM is a software that can produce important statistics such as completeness and contamination, which are important factors in metagenomics when choosing the best bins for further analysis. CheckM can also be used to perform bin cleaning, and there are several different methods to do this. I chose to clean the bins via removing outliers by using the modify command. More specifically, this type of cleaning will remove sequences that are found to be outliers in terms of tetranucleotide frequency from the bins. This process consisted of several steps:
 
 1. A file containing the tetranucleotide signatures for all of the sequences was created using the command tetra in CheckM
@@ -136,26 +137,34 @@ To continue the project and further analyses, 10 of the best bins were to be cho
 After the cleaning process, CheckM was re-run on the cleaned bins and the result showed that the following 10 bins could be good options for further analysis, judging primarily on high completeness and low contamination:
 
 bin_2 Completeness': 97.63353617308992, 'Contamination': 0.5747126436781609
+
 bin_21 Completeness': 83.29945799457995, 'Contamination': 4.420731707317073
+
 bin_48 Completeness': 94.01709401709402, 'Contamination': 2.2317188983855654
+
 bin_5 Completeness': 86.2238841405508, 'Contamination': 2.5641025641025643
+
 bin_50 Completeness': 94.01709401709402, 'Contamination': 3.069153069153069
+
 bin_53 Completeness': 96.31823461091753, 'Contamination': 1.204730229120473
+
 bin_56 Completeness': 87.89529914529915, 'Contamination': 5.128205128205129
 bin_62 Completeness': 88.79310344827586, 'Contamination': 13.793103448275861
+
 bin_65 Completeness': 92.3076923076923, 'Contamination': 0.0
+
 bin_66 Completeness': 85.11782335311746, 'Contamination': 0.0
 
 Overall these bins seem to be of good quality, but there are a few things to be noted. Both bin 65 and 66 has a contamination percentage of 0, which does not really make sense in this case, so this issue is probably due to an error in one of the softwares or in the data. Then there is the contamination percentage of 13 percent for bin 62 which is quite high compared to the other chosen bins. However, based on the high completeness of bin 62, it was determined that the bin could be included. 
 
 When comparing the CheckM results before and after bin cleaning, not much difference can be distinguished. The 10 best bins remained the same and their completeness/contamination levels only changes very slightly or not at all. However, I still consider the bin cleaning to be an important step in this analysis since it makes the choice of bins to proceed with more credible. 
 
-# Annotation
+## Annotation
 Annotation is the process of locating genes in an assembly, and for this task the software Prokka was used. Prokka is an annotation software that is especially designed for bacteria and archea, which makes it suitable for this project since our scope is to investigaste unknown bacteria. When using this software, each of the 10 bins are annotated separately and after the annotation we will have much more information about the genome contents in our unknown bacterial species. As input, Prokka was provided the 10 outlier cleaned bins. 
 
 After the annotation process, we have 10 assembled, binned and annotated bacterial genomes. 
 
-# RNA mapping and expression analysis
+## RNA mapping and expression analysis
 At the stage of Prokka being finished, we have 10 annotated bacterial genomes. This means that we now know what the genomes contain and what they look like, but we do not know which of the genes that were actually being expressed at the time that the bio sample was collected. In order to gain more information about which genes that were actually being expressed at the time of sample collection, we need to perform RNA mapping to the 10 different genomes and then perform an expression analysis. 
 
 The first step of this part of the project is the RNA mapping, and for this the software BWA was chosen. BWA stands for Burrows Wheeler Alignment, and it provides three different options for mapping of sequences against a genome - backtrack, SW and MEM. These three algorithms have their different purposes, and for this analysis the MEM algorithm is the most suitable since it is fast, accurate and is a good option for Illumina sequences of a length longer than 70bp which we have in this case. 
