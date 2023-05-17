@@ -156,6 +156,13 @@ Annotation is the process of locating genes in an assembly, and for this task th
 After the annotation process, we have 10 assembled, binned and annotated bacterial genomes. 
 
 # RNA mapping and expression analysis
+At the stage of Prokka being finished, we have 10 annotated bacterial genomes. This means that we now know what the genomes contain and what they look like, but we do not know which of the genes that were actually being expressed at the time that the bio sample was collected. In order to gain more information about which genes that were actually being expressed at the time of sample collection, we need to perform RNA mapping to the 10 different genomes and then perform an expression analysis. 
+
+The first step of this part of the project is the RNA mapping, and for this the software BWA was chosen. BWA stands for Burrows Wheeler Alignment, and it provides three different options for mapping of sequences against a genome - backtrack, SW and MEM. These three algorithms have their different purposes, and for this analysis the MEM algorithm is the most suitable since it is fast, accurate and is a good option for Illumina sequences of a length longer than 70bp which we have in this case. 
+
+First, an index for each of the 10 genome bins were created using BWA index. Then the RNA data from both locations was mapped individually against each genome bin index separately, which then created 20 BAM alignment files. These Bam alignment files were then sorted by position via samtools sort. To then perform the expression analysis, we need the master annotation file from the Prokka output, which is a .gff file. However, these files cannot contain any fasta sequences when performing the expression analysis. So for all of the 10 master annotation files that Prokka produced, the fasta sequences were removed using the command sed. 
+
+The expression analysis was performed using HTseq. HTseq is a package in python that is very useful in this project since it has a function called count, which counts how many reads that are mapped onto a specific gene in the bins. In other words, this will give us information about the expression of the genes in the bacterial genomes which provides insight about how these unknown species function. HTseq was provided with the no fasta master annotation data files and the sorted BAM alignment files in order to count how reads for both locations in each genome bin.
 
 
 
