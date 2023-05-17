@@ -127,7 +127,27 @@ Binning is a process were the scaffolds in the assembly is grouped based on simi
 Then Metabat2 was re-run with the new assembly and the depth file. This time the binning produced 67 bins which were of better quality than the previous bins. 
 
 # Bin quality assessment
-To continue the project and further analyses, 10 of the best bins were to be chosen. However, to make sure that the proper 10 bins are chosen, the bins have to be quality assessed, cleaned and then quality assessed again. To perform the quality assessment, the software CheckM was chosen. CheckM is a software that can produce important statistics such as completeness and contamination, which are important factors when choosing the best bins for further analysis. CheckM can also be used to perform bin cleaning, and there are several different methods to do this. For this task, I chose to use the method of cleaning outliers via the modify function. 
+To continue the project and further analyses, 10 of the best bins were to be chosen. However, to make sure that the proper 10 bins are chosen, the bins have to be quality assessed, cleaned and then quality assessed again. To perform the quality assessment, the software CheckM was chosen. CheckM is a software that can produce important statistics such as completeness and contamination, which are important factors in metagenomics when choosing the best bins for further analysis. CheckM can also be used to perform bin cleaning, and there are several different methods to do this. I chose to clean the bins via removing outliers by using the moodify command. More specifically, this type of cleaning will remove sequences that are found to be outliers in terms of tetranucleotide frequency from the bins. This process consisted of several steps:
+1. A file containing the tetranucleotide signatures for all of the sequences was created using the command tetra in CheckM
+2. Sequences that are outliers in terms of tetranucleotide frequency are used to create a table by using the command outliers in CheckM
+3. By using the CheckM modify command, the outlier sequences were removed from the genome bins
+
+After the cleaning process, CheckM was re-run on the cleaned bins and the result showed that the following 10 bins could be good options for further analysis, judging primarily on high completeness and low contamination:
+
+bin_2 Completeness': 97.63353617308992, 'Contamination': 0.5747126436781609
+bin_21 Completeness': 83.29945799457995, 'Contamination': 4.420731707317073
+bin_48 Completeness': 94.01709401709402, 'Contamination': 2.2317188983855654
+bin_5 Completeness': 86.2238841405508, 'Contamination': 2.5641025641025643
+bin_50 Completeness': 94.01709401709402, 'Contamination': 3.069153069153069
+bin_53 Completeness': 96.31823461091753, 'Contamination': 1.204730229120473
+bin_56 Completeness': 87.89529914529915, 'Contamination': 5.128205128205129
+bin_62 Completeness': 88.79310344827586, 'Contamination': 13.793103448275861
+bin_65 Completeness': 92.3076923076923, 'Contamination': 0.0
+bin_66 Completeness': 85.11782335311746, 'Contamination': 0.0
+
+Overall these bins seem to be of good quality, but there are a few things to be noted. Both bin 65 and 66 has a contamination percentage of 0, which does not really make sense in this case, so this issue is probably due to an error in one of the softwares or in the data. Then there is the contamination percentage of 13 percent for bin 62 which is quite high compared to the other chosen bins. However, based on the high completeness of bin 62, it was determined that the bin could be included. 
+
+
 
 
 
