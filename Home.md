@@ -72,45 +72,73 @@ The data that was used in this project was provided by the TA's in the course. I
 In order for any project to produce credible results, the data that is used must be of good quality. Hence, both the DNA data and the RNA data was quality checked using FASTQC. As we can see in the pictures below, the quality of the provided DNA data was very good since it already had been trimmed of adapters and quality trimmed. 
 
 ![2129_1](https://github.com/tyle30/GA_2023/assets/128603229/feccd440-2079-4c81-bc68-5be082914f7c)
+
 _Per base sequence quality for SRR4342129 forward strand_
+
 ![2129_2](https://github.com/tyle30/GA_2023/assets/128603229/c68549e9-a3b6-4d43-9d4b-7aa5f5a087fc)
+
 _Per base sequence quality for SRR4342129 reverse strand_
+
 ![2133_1](https://github.com/tyle30/GA_2023/assets/128603229/8e69f163-1782-433a-800e-2c8692a0950d)
+
 _Per base sequence quality for SRR4342133 forward strand_
+
 ![2133_2](https://github.com/tyle30/GA_2023/assets/128603229/dae5bac0-5724-4200-899d-334b1cc39128)
+
 _Per base sequence quality for SRR4342133 reverse strand_
 
 However, when assessing the quality for the RNA data, the quality was not very good. The per base quality was bad and there were many overrepresented sequences indicating unremoved adapters, which could also be seen in the adapter content graphs. As can be seen, FASTQC find common adapters to be the possible sources for many of the overrepresented sequences. 
 
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/61a3dadb-513e-417d-84f1-b5e627e64d8e)
+
 _Per base sequence quality for SRR4342137 forward strand_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/a2ec91b6-e571-401a-aff2-3c4c0351b1ac)
+
 _Per base sequence quality for SRR4342137 reverse strand_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/fa194a53-7ef7-4e60-bc08-be19408485d2)
+
 _Per base sequence quality for SRR4342139 forward strand_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/12116638-8cbb-4670-94bc-2d4fc1be98c6)
+
 _Per base sequence quality for SRR4342139 reverse strand_
 
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/382d287e-4b92-4f62-b278-c5e46a322784)
+
 _Overrepresented sequences for SRR4342137 forward strand_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/e0642baa-3886-4d36-827e-1ee979b4da6c)
+
 _Adapter content for SRR4342137 forward strand_
 
 The RNA data was then trimmed using Trimmomatic which is a trimming software with several different options for how to perform the trimming. The trimming that is of interest in this case is to trim adapters and to perform a bit of quality trimming. The options used in this case were Illuminaclip, which takes an adapterfile of illumina adapters as input. I chose to use paired ended TruSeq adapters since they are commonly used for Illumina and also mentioned by FASTQC amongst the overrepresented sequences. Illuminaclip also has the parameters seedMismatches, palindromeClipThreshold and simpleClipThreshold for which I chose 2, 30 and 10, respectively. Options that were also used were leading and trailing. The leading option removed bases from the beginning of the sequence, and this is often a good option since the sequences often have quite bad quality in the beginning of the read. The option trailing works in the same manner, except it removed the bases from the end of the sequence instead of the beginning. I chose leading to 12 and trailing to 6. The last option that I used is called minlen, and this describes the minimum length that a sequence must be in order to not be removed. Too short sequences are often not useful in further analyses so it is a good practice to remove them. I chose minlen to 50. 
 
 The result of the trimming with Trimmomatic can be seen in the pictures below. 
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/a6c63d49-777e-416e-8183-b9c348c4eb2f)
+
 _Per base sequence quality for SRR4342137 forward strand after trimming_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/16fdb4f9-f58e-4bce-8e7d-4367425d2c50)
+
 _Per base sequence quality for SRR4342137 reverse strand after trimming_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/418f41f6-ee63-482d-a7a9-5761c5a7f78e)
+
 _Per base sequence quality for SRR4342139 forward strand after trimming_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/939269ce-54b9-48f0-8059-263c668b34b8)
+
 _Per base sequence quality for SRR4342137 reverse strand after trimming_
 
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/39caaa5c-cf2f-48b5-aadc-e035a1407299)
+
 _Overrepresented sequences for SRR4342137 forward strand after trimming_
+
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/62fd7acf-3232-44cc-bd31-53ff2d0e343b)
+
 _Adapter content for SRR4342137 forward strand after trimming_
 
 As we can see, there are still some overrepresented sequences, but there are less than before and the adapter content has also dropped significantly. But most importantly we can see that the per base sequence quality have improved a lot, and the RNA data is now properly prepared for further analyses.
