@@ -149,6 +149,7 @@ bin_50 Completeness': 94.01709401709402, 'Contamination': 3.069153069153069
 bin_53 Completeness': 96.31823461091753, 'Contamination': 1.204730229120473
 
 bin_56 Completeness': 87.89529914529915, 'Contamination': 5.128205128205129
+
 bin_62 Completeness': 88.79310344827586, 'Contamination': 13.793103448275861
 
 bin_65 Completeness': 92.3076923076923, 'Contamination': 0.0
@@ -172,6 +173,9 @@ The first step of this part of the project is the RNA mapping, and for this the 
 First, an index for each of the 10 genome bins were created using BWA index. Then the RNA data from both locations was mapped individually against each genome bin index separately, which then created 20 BAM alignment files. These Bam alignment files were then sorted by position via samtools sort. To then perform the expression analysis, we need the master annotation file from the Prokka output, which is a .gff file. However, these files cannot contain any fasta sequences when performing the expression analysis. So for all of the 10 master annotation files that Prokka produced, the fasta sequences were removed using the command sed. 
 
 The expression analysis was performed using HTseq. HTseq is a package in python that is very useful in this project since it has a function called count, which counts how many reads that are mapped onto a specific gene in the bins. In other words, this will give us information about the expression of the genes in the bacterial genomes which provides insight about how these unknown species function. HTseq was provided with the no fasta master annotation data files and the sorted BAM alignment files in order to count how reads for both locations in each genome bin.
+
+## Phylogeny
+In order to gain more information regaridng the species relatedness to eachother, phylogeny was performed. The software PhyloPhlan was used for this task, and also FigTree to visualize the phylogenetic tree. 
 
 
 
