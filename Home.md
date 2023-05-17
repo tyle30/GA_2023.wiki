@@ -219,6 +219,9 @@ As we can see, some genomes seem to be more related than others. At the root, th
 
 For the phylogenetic classification, which can be seen below, it is clear that each bin does not only contain one genome. In an ideal scenario, each bin would represent one genome, but this is not the case as we clearly can see in the results since several species are predicted for each of the bins. All the bins seem to contain k bacteria, which is _Klebsiella pneumoniae_. This bacterial species is a gram negative species that is a facultative anaerob, meaning that it can live in environments both with and without oxygen, i.e. if oxygen is not present, it can switch from aerobic respiration to fermentation (Guo et al. 2012). This species therefore has the possibility to live in oxygen depleted environments such as dead zones.
 
+[metagenome.txt](https://github.com/tyle30/GA_2023/files/11499585/metagenome.txt)
+
+
 Another common bacterial species in the bins comes from the phylum of Actinobacteria, which are gram positive bacteria that are mostly aerobic with the ability to break down plant debris (Barka et al. 2015). As discussed in the project plan, run off fertilizer that reaches oceans can lead to algae blooms which provides aerobic bacteria with excess carbon sources. Hence bacterial species of the phylum Actinobacteria could be contributing to the dead zones, and the fact that they were found in this ocean sample is not very surprising. 
 
 Clostridia was also one common finding amongst the bins, and these type of bacteria are strictly anaerobic, meaning that they do not have the ability to perform aerobic respiration (Wells & Wilkins 1996). The Clostridia can be both gram positive and gram negative.  
