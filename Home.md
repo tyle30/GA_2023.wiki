@@ -203,7 +203,15 @@ First, an index for each of the 10 genome bins were created using BWA index. The
 The expression analysis was performed using HTseq. HTseq is a package in python that is very useful in this project since it has a function called count, which counts how many reads that are mapped onto a specific gene in the bins. In other words, this will give us information about the expression of the genes in the bacterial genomes which provides insight about how these unknown species function. HTseq was provided with the no fasta master annotation data files and the sorted BAM alignment files in order to count how reads for both locations in each genome bin.
 
 ## Phylogeny
-In order to gain more information regaridng the species relatedness to eachother, phylogeny was performed. The software PhyloPhlan was used for this task, and also FigTree to visualize the phylogenetic tree. 
+In order to gain more information regaridng the species relatedness to eachother, a phylogeny analysis was performed. The software PhyloPhlan was used for this task, and also FigTree to visualize the phylogenetic tree. First, conda was used to create an environment containing PhyloPhlan. After this, each of the 10 genome bins was submitted to PhyloPhlan and PhyloPhlan metagenomics where the first create the phylogenetic tree which can then be visualized in Figtree, and the latter creates the phylogenetic classification of the species. The output file called RAxML_bestTree.metagenome_refined.tre which contains the finished phylogenetic tree was used in FigTree visualisation software. 
+
+![image](https://github.com/tyle30/GA_2023/assets/128603229/04a01546-334b-4a16-b4d9-b1d68d8d7c94)
+_FigTree visualisation of the phylogenetic tree_
+
+As we can see, some genomes seem to be more related than others. At the root, there is a three branch division where bin 50, bin 48 have their own branches while the rest of the bins belong to the same branch. This indicates that bin 48 and bin 50 are less related to the rest of the bins and also to each other. Zooming in on the multiple bin branch, we can see that the next branch division consists of two branches containing bin 2, bin 50, bin 56, bin 66 and bin 65 and then bin 53, bin 62 and bin 21 respectively. Out of these branches, we can distinguish three pairs; bin 5 & bin 56, bin 66 & bin 65 and bin 62 & bin 21. Out of these pairs, bin 62 & bin 21 seem to be closest since their phylogenetic distance is the shortest. 
+
+
+
 
 
 
