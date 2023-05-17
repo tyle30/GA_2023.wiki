@@ -210,6 +210,13 @@ _FigTree visualisation of the phylogenetic tree_
 
 As we can see, some genomes seem to be more related than others. At the root, there is a three branch division where bin 50, bin 48 have their own branches while the rest of the bins belong to the same branch. This indicates that bin 48 and bin 50 are less related to the rest of the bins and also to each other. Zooming in on the multiple bin branch, we can see that the next branch division consists of two branches containing bin 2, bin 50, bin 56, bin 66 and bin 65 and then bin 53, bin 62 and bin 21 respectively. Out of these branches, we can distinguish three pairs; bin 5 & bin 56, bin 66 & bin 65 and bin 62 & bin 21. Out of these pairs, bin 62 & bin 21 seem to be closest since their phylogenetic distance is the shortest. 
 
+For the phylogenetic classification, which can be seen below, it is clear that each bin does not only contain one genome. In an ideal scenario, each bin would represent one genome, but this is not the case as we clearly can see in the results since several species are predicted for each of the bins. All the bins seem to contain k bacteria, which is _Klebsiella pneumoniae_. This bacterial species is a gram negative species that is a facultative anaerob, meaning that it can live in environments both with and without oxygen, i.e. if oxygen is not present, it can switch from aerobic respiration to fermentation (1). This species therefore has the possibility to live in oxygen depleted environments such as dead zones.
+
+Another common bacterial species in the bins comes from the phylum of Actinobacteria, which are gram positive bacteria that are mostly aerobic with the ability to break down plant debris (2). As discussed in the project plan, run off fertilizer that reaches oceans can lead to algae blooms which provides aerobic bacteria with excess carbon sources. Hence bacterial species of the phylum Actinobacteria could be contributing to the dead zones, and the fact that they were found in this ocean sample is not very surprising. 
+
+Clostridia was also one 
+
+
 
 
 
