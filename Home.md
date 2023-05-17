@@ -206,74 +206,7 @@ The link below provides an excel sheet with the expression levels of each of the
 
 [Expression_analysis_HTseq.xlsx](https://github.com/tyle30/GA_2023/files/11499134/Expression_analysis_HTseq.xlsx)
 
-As we can see from the expression analysis file above, we have a some activity in the genomes. However, there are quite a lot of genes with only a couple of read counts, and I would not deem these genes as particularly active. The most active gene can be found in bin 56, with as much as 909 copies for one of the locations but only 134 copies for the other location. This indicates that this gene may be important to the functionality of the bacteria. 
-
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:x="urn:schemas-microsoft-com:office:excel"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 15">
-<link id=Main-File rel=Main-File
-href="file:///C:/Users/tyral/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
-<link rel=File-List
-href="file:///C:/Users/tyral/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
-<style>
-<!--table
-	{mso-displayed-decimal-separator:"\,";
-	mso-displayed-thousand-separator:" ";}
-@page
-	{margin:.75in .7in .75in .7in;
-	mso-header-margin:.3in;
-	mso-footer-margin:.3in;}
-tr
-	{mso-height-source:auto;}
-col
-	{mso-width-source:auto;}
-br
-	{mso-data-placement:same-cell;}
-td
-	{padding-top:1px;
-	padding-right:1px;
-	padding-left:1px;
-	mso-ignore:padding;
-	color:black;
-	font-size:11.0pt;
-	font-weight:400;
-	font-style:normal;
-	text-decoration:none;
-	font-family:Calibri, sans-serif;
-	mso-font-charset:0;
-	mso-number-format:General;
-	text-align:general;
-	vertical-align:bottom;
-	border:none;
-	mso-background-source:auto;
-	mso-pattern:auto;
-	mso-protection:locked visible;
-	white-space:nowrap;
-	mso-rotate:0;}
-.xl65
-	{font-size:8.0pt;}
--->
-</style>
-</head>
-
-<body link="#0563C1" vlink="#954F72">
-
-
-
-BIOLECLO_00666 | 134 | 909
--- | -- | --
-
-
-
-
-</body>
-
-</html>
+As we can see from the expression analysis file above, we have a some activity in the genomes. However, there are quite a lot of genes with only a couple of read counts, and I would not deem these genes as particularly active. The most active gene can be found in bin 56, with as much as 909 copies for one of the locations but only 134 copies for the other location. This indicates that this gene, named BIOLECLO_00666, may be important to the functionality of the bacteria. Another gene that had a high number of read counts was the gene NIBKAHMD_00743 in bin 66. This gene had as much as 428 read counts for one location but only 88 for the other. Overall, I find the expression of genes to be the highest in bin 56, which also had the gene with the highest read count out of all the genes in all the bins. When comparing the expression of the two different locations, I would say that the location of the sample SRR4342139 had a bit higher expression levels than the location of the sample SRR4342139. This information may be valuable if further sampling for further research projects would be of interest. 
 
 
 ## Phylogeny
