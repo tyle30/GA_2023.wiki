@@ -95,4 +95,31 @@ _Overrepresented sequences for SRR4342137 forward strand_
 ![image](https://github.com/tyle30/GA_2023/assets/128603229/e0642baa-3886-4d36-827e-1ee979b4da6c)
 _Adapter content for SRR4342137 forward strand_
 
-The RNA data was then trimmed using Trimmomatic, a software with many different trimming options. The software has a few adapter files with common adapters to choose from, and I chose to use the paired ended TruSeq adapters with an addition of 
+The RNA data was then trimmed using Trimmomatic which is a trimming software with several different options for how to perform the trimming. The trimming that is of interest in this case is to trim adapters and to perform a bit of quality trimming. The options used in this case were Illuminaclip, which takes an adapterfile of illumina adapters as input. I chose to use paired ended TruSeq adapters since they are commonly used for Illumina and also mentioned by FASTQC amongst the overrepresented sequences. Illuminaclip also has the parameters seedMismatches, palindromeClipThreshold and simpleClipThreshold for which I chose 2, 30 and 10, respectively. Options that were also used were leading and trailing. The leading option removed bases from the beginning of the sequence, and this is often a good option since the sequences often have quite bad quality in the beginning of the read. The option trailing works in the same manner, except it removed the bases from the end of the sequence instead of the beginning. I chose leading to 12 and trailing to 6. The last option that I used is called minlen, and this describes the minimum length that a sequence must be in order to not be removed. Too short sequences are often not useful in further analyses so it is a good practice to remove them. I chose minlen to 50. 
+
+The result of the trimming with Trimmomatic can be seen in the pictures below. 
+![image](https://github.com/tyle30/GA_2023/assets/128603229/a6c63d49-777e-416e-8183-b9c348c4eb2f)
+_Per base sequence quality for SRR4342137 forward strand after trimming_
+![image](https://github.com/tyle30/GA_2023/assets/128603229/16fdb4f9-f58e-4bce-8e7d-4367425d2c50)
+_Per base sequence quality for SRR4342137 reverse strand after trimming_
+![image](https://github.com/tyle30/GA_2023/assets/128603229/418f41f6-ee63-482d-a7a9-5761c5a7f78e)
+_Per base sequence quality for SRR4342139 forward strand after trimming_
+![image](https://github.com/tyle30/GA_2023/assets/128603229/939269ce-54b9-48f0-8059-263c668b34b8)
+_Per base sequence quality for SRR4342137 reverse strand after trimming_
+
+![image](https://github.com/tyle30/GA_2023/assets/128603229/39caaa5c-cf2f-48b5-aadc-e035a1407299)
+_Overrepresented sequences for SRR4342137 forward strand after trimming_
+![image](https://github.com/tyle30/GA_2023/assets/128603229/62fd7acf-3232-44cc-bd31-53ff2d0e343b)
+_Adapter content for SRR4342137 forward strand after trimming_
+
+As we can see, there are still some overrepresented sequences, but there are less than before and the adapter content has also dropped significantly. But most importantly we can see that the per base sequence quality have improved a lot, and the RNA data is now properly prepared for further analyses.
+
+# Assembly
+The assembly process is where the sequences are made into contigs, and for this the software Megahit was utilized since it is especially useful for metagenomics which is what we are working with in this project. The DNA data from both the locations was submitted to Megahit to make one assembly. Megahit has an option to choose kmer sizes, and these kmer sizes determine the lengths of the contigs and how they are connected. Larger kmer sizes provides longer contigs that are less connected and vice versa. Initially the kmer sizes 51, 61 and 71 were utilized to create the assembly, but this later proved to be sizes that were too small since the following binning only resulted in 33 bins that were of bad quality. Two more kmer sizes were then added, 81 and 91. In the following binning process, this instead created double the amount of bins that also were of better quality. Other steps were also added to improve the binning, but it is very possible that the addition of the two kmers influenced the result. 
+
+# Binning
+
+
+
+
+
