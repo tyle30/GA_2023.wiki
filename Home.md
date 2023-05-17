@@ -202,6 +202,9 @@ First, an index for each of the 10 genome bins were created using BWA index. The
 
 The expression analysis was performed using HTseq. HTseq is a package in python that is very useful in this project since it has a function called count, which counts how many reads that are mapped onto a specific gene in the bins. In other words, this will give us information about the expression of the genes in the bacterial genomes which provides insight about how these unknown species function. HTseq was provided with the no fasta master annotation data files and the sorted BAM alignment files in order to count how reads for both locations in each genome bin.
 
+[Expression_analysis_HTseq.xlsx](https://github.com/tyle30/GA_2023/files/11499134/Expression_analysis_HTseq.xlsx)
+
+
 ## Phylogeny
 In order to gain more information regaridng the species relatedness to eachother, a phylogeny analysis was performed. The software PhyloPhlan was used for this task, and also FigTree to visualize the phylogenetic tree. First, conda was used to create an environment containing PhyloPhlan. After this, each of the 10 genome bins was submitted to PhyloPhlan and PhyloPhlan metagenomics where the first create the phylogenetic tree which can then be visualized in Figtree, and the latter creates the phylogenetic classification of the species. The output file called RAxML_bestTree.metagenome_refined.tre which contains the finished phylogenetic tree was used in FigTree visualisation software. 
 
