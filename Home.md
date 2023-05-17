@@ -127,7 +127,8 @@ Binning is a process were the scaffolds in the assembly is grouped based on simi
 Then Metabat2 was re-run with the new assembly and the depth file. This time the binning produced 67 bins which were of better quality than the previous bins. 
 
 # Bin quality assessment
-To continue the project and further analyses, 10 of the best bins were to be chosen. However, to make sure that the proper 10 bins are chosen, the bins have to be quality assessed, cleaned and then quality assessed again. To perform the quality assessment, the software CheckM was chosen. CheckM is a software that can produce important statistics such as completeness and contamination, which are important factors in metagenomics when choosing the best bins for further analysis. CheckM can also be used to perform bin cleaning, and there are several different methods to do this. I chose to clean the bins via removing outliers by using the moodify command. More specifically, this type of cleaning will remove sequences that are found to be outliers in terms of tetranucleotide frequency from the bins. This process consisted of several steps:
+To continue the project and further analyses, 10 of the best bins were to be chosen. However, to make sure that the proper 10 bins are chosen, the bins have to be quality assessed, cleaned and then quality assessed again. To perform the quality assessment, the software CheckM was chosen. CheckM is a software that can produce important statistics such as completeness and contamination, which are important factors in metagenomics when choosing the best bins for further analysis. CheckM can also be used to perform bin cleaning, and there are several different methods to do this. I chose to clean the bins via removing outliers by using the modify command. More specifically, this type of cleaning will remove sequences that are found to be outliers in terms of tetranucleotide frequency from the bins. This process consisted of several steps:
+
 1. A file containing the tetranucleotide signatures for all of the sequences was created using the command tetra in CheckM
 2. Sequences that are outliers in terms of tetranucleotide frequency are used to create a table by using the command outliers in CheckM
 3. By using the CheckM modify command, the outlier sequences were removed from the genome bins
@@ -146,6 +147,10 @@ bin_65 Completeness': 92.3076923076923, 'Contamination': 0.0
 bin_66 Completeness': 85.11782335311746, 'Contamination': 0.0
 
 Overall these bins seem to be of good quality, but there are a few things to be noted. Both bin 65 and 66 has a contamination percentage of 0, which does not really make sense in this case, so this issue is probably due to an error in one of the softwares or in the data. Then there is the contamination percentage of 13 percent for bin 62 which is quite high compared to the other chosen bins. However, based on the high completeness of bin 62, it was determined that the bin could be included. 
+
+When comparing the CheckM results before and after bin cleaning, not much difference can be distinguished. The 10 best bins remained the same and their completeness/contamination levels only changes very slightly or not at all. However, I still consider the bin cleaning to be an important step in this analysis since it makes the choice of bins to proceed with more credible. 
+
+# 
 
 
 
